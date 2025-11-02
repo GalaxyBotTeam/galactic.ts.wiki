@@ -1,4 +1,4 @@
-![Galactic Logo](https://s3.galaxybot.app/media/galactic/readmeBanner.png)
+![Galactic Logo](https://s3.galaxybot.app/media/galactic/readmeBanner.png?v=2)
 
 # Welcome to galactic
 
