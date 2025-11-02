@@ -1,4 +1,4 @@
-![Galactic Logo](https://s3.galaxybot.app/media/galactic/standaloneBanner.png?v=2)
+![Galactic Logo](https://s3.galaxybot.app/media/galactic/standaloneBanner.png?v=3)
 
 # Getting Started: Standalone Instance
 
