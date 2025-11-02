@@ -46,6 +46,6 @@ galactic simplifies scaling your Discord bot by:
 
 ***
 
-For further details, explore the rest of the Wiki and the [GitHub README](../README.md) for code examples and tips.
+For further details, explore the rest of the Wiki and the [GitHub README](https://github.com/GalaxyBotTeam/galactic.ts) for code examples and tips.
 
 ***
