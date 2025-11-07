@@ -13,12 +13,14 @@ import {StandaloneInstance} from "galactic.ts";
 
 // Create a standalone instance running 2 clusters with 2 shards each
 const machine = new StandaloneInstance(
-    `${__dirname}/bot.js`,
-    2, 2, process.env.TEST_SA_BOT_TOKEN!, 
-    []
+    `${__dirname}/bot.js`, // Path to your bot entry script
+    2, // Number of clusters
+    2, // Shards per cluster
+    process.env.TEST_SA_BOT_TOKEN!, // Your Discord bot token
+    [] // Intents
 );
 
-machine.start();
+machine.start(); // Start the standalone instance
 ```
 
 - The first argument is the path to your bot entry script.
@@ -31,46 +33,7 @@ machine.start();
 
 In your `bot.ts`, initialize the bot and handle clustering integration.
 
-```ts filename="bot.ts"
-import {Cluster} from "galactic.ts";
-import {Client, ClientOptions} from "discord.js";
-
-// Extend the Discord Client to include a reference to its Cluster
-export class ExtendedClient extends Client {
-    cluster: Cluster<ExtendedClient>;
-
-    constructor(options: ClientOptions, cluster: Cluster<ExtendedClient>) {
-        super(options);
-        this.cluster = cluster;
-    }
-}
-
-// Initialize the Cluster
-const cluster = Cluster.initial<ExtendedClient>();
-
-const client = new ExtendedClient({
-    shards: cluster.shardList,
-    shardCount: cluster.totalShards,
-    intents: cluster.intents,
-}, cluster);
-
-cluster.client = client;
-
-client.login(cluster.token)
-```
-
-- Use the Cluster API from `galactic.ts` to manage bot shards.
-- Extend the Discord client, passing cluster references for full access to sharding info.
-
-***
-
-## Step 3: Run Your Bot
-
-Build and launch the bot as usual:
-
-```bash
-node dist/index.js
-```
+[Create bot.ts](Cluster.md)
 
 Your standalone instance will start multiple clusters and shards according to your configuration. On each restart, Galactic automatically balances the workload.
 

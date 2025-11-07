@@ -32,25 +32,6 @@ this.bridge.on("EVENT_NAME", (...) => {
 })
 ```
 
-## 3. Send Message to Cluster (optional)
-
-```ts filename="bridge.ts"
-const shardID = 1; // Shard ID to find the cluster for
-const cluster = bridge.getBridge().getClusters().find(cluster => {
-    return cluster.shardList.includes(shardID);
-});
-
-// Send message to the connection of the cluster
-return cluster.connection.eventManager.request({
-    type: 'REDIRECT_REQUEST_TO_GUILD', // Event that has to be set
-    clusterID: cluster.clusterID, // Cluster ID
-    guildID: guildID, // Guild ID to redirect the request to
-    data: {
-        exampleKey: 'exampleValue' // Data to send
-    }
-}, 10000) // Timeout after 10 seconds
-```
-
 ***
 # Events
 

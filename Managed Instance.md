@@ -10,20 +10,7 @@ When multiple managed instances connect to the same Bridge, the Bridge automatic
 
 ***
 
-## 1. Start the Bridge Server
-
-The Bridge handles all cluster and shard assignments, serving as the central coordination point.
-
-```ts filename="bridge.ts"
-import {Bridge} from "galactic.ts";
-
-const bridge = new Bridge(3000, process.env.TEST_BOT_TOKEN!, [
-    "Guilds"
-], 2, 2);
-
-bridge.start();
-```
-
+## 1. [Setup Bridge](https://github.com/GalaxyBotTeam/galactic.ts/wiki/Bridge#getting-started-bridge)
 ***
 
 ## 2. Connect a Managed Instance
@@ -35,16 +22,16 @@ import {ManagedInstance} from "galactic.ts";
 
 // Connects this instance to the bridge on localhost:3000
 const machine = new ManagedInstance(
-    `${__dirname}/bot.js`,
-    'localhost',
-    3000,
-    1,
-    { key: "value" },
-    [],
-    false
+    `${__dirname}/bot.js`, // Paths to your bot entry script
+    'localhost', // Bridge host
+    3000, // Bridge port
+    1, // Identifier for this instance
+    { key: "value" }, // Optional metadata for this instance, that the bridge can use
+    [], // Additional arguments to pass to the bot script
+    false // Dev-Mode
 );
 
-machine.start();
+machine.start(); // Start the managed instance
 ```
 
 - The instance contacts the bridge, receives cluster assignments, and launches clusters based on the bridge's instructions.
@@ -55,34 +42,7 @@ machine.start();
 
 The bot logic is the same as for the standalone setup. Integrate `Cluster` into your extended Discord.js client as demonstrated below.
 
-```ts filename="bot.ts"
-import {Cluster} from "galactic.ts";
-import {Client, ClientOptions} from "discord.js";
-
-// Extend the Discord Client to include a reference to its Cluster
-export class ExtendedClient extends Client {
-    cluster: Cluster<ExtendedClient>;
-
-    constructor(options: ClientOptions, cluster: Cluster<ExtendedClient>) {
-        super(options);
-        this.cluster = cluster;
-    }
-}
-
-// Initialize the Cluster
-const cluster = Cluster.initial<ExtendedClient>();
-
-const client = new ExtendedClient({
-    shards: cluster.shardList,
-    shardCount: cluster.totalShards,
-    intents: cluster.intents,
-}, cluster);
-
-cluster.client = client;
-
-client.login(cluster.token);
-```
-
+[Create bot.ts](Cluster.md)
 ***
 
 ## Summary
