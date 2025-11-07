@@ -35,8 +35,12 @@ const client = new ExtendedClient({
 
 cluster.client = client;
 
-client.login(cluster.token);
-
+client.login(cluster.token).then(r => {
+    cluster.triggerReady(client.guilds.cache.size, client.guilds.cache.values().map(g => g.memberCount).reduce((a, b) => a + b, 0));
+}).catch(e => {
+    console.error('Failed to login:', e);
+    cluster.triggerError(e);
+})
 
 ```
 If the file from the cluster is in the same file as the ManagedInstance (which can happen if the code is started in built state), the code may start additional ManagedInstances.
