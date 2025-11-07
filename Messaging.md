@@ -1,4 +1,4 @@
-![Galactic Logo](https://s3.galaxybot.app/media/galactic/bridgeBanner.png?v=2)
+![Galactic Logo](https://s3.galaxybot.app/media/galactic/readmeBanner.png?v=2)
 
 # Getting Started: Messaging
 
