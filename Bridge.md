@@ -17,6 +17,7 @@ const bridge = new Bridge(
     ["Guilds"], // Intents to use
     2, // Shards per cluster
     2 // Total of clusters
+    300000 // Recluster timeout in ms
 );
 
 bridge.start(); // Start the bridge
