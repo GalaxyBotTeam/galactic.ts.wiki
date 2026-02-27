@@ -41,8 +41,8 @@ Your standalone instance will start multiple clusters and shards according to yo
 
 ## Next Steps
 
-- Explore [galactic bridge](../Bridge.md) for distributed setups
+- Explore [galactic bridge](./Bridge.md) for distributed setups
 
 ***
 
-If you have questions or want to contribute, visit [GitHub discussions or the issue tracker](https://github.com/youruser/galactic/issues).
+If you have questions or want to contribute, visit [GitHub discussions or the issue tracker](https://github.com/GalaxyBotTeam/galactic.ts).

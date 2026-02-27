@@ -36,14 +36,14 @@ this.bridge.on("EVENT_NAME", (...) => {
 ***
 # Events
 
-| Name | Signature | Occurance                                                                     |
-|------|-----------|-------------------------------------------------------------------------------|
-|CLUSTER_READY |`(cluster: BridgeClientCluster, guilds: number, members: number) => void`| When a cluster reports ready, with the number of guilds and members it is in. |
-|CLUSTER_STOPPED|`(cluster: BridgeClientCluster) => void`| When a cluster stops.                                                         |
-|CLUSTER_SPAWNED|`(cluster: BridgeClientCluster, connection: BridgeClientConnection) => void`| When a cluster is spawned.                                                    |
-|CLUSTER_RECLUSTER|`(cluster: BridgeClientCluster, newConnection: BridgeClientConnection, oldConnection: BridgeClientConnection) => void`| When a cluster is moved to a new instance.                                    |
-|CLUSTER_HEARTBEAT_FAILED|`(cluster: BridgeClientCluster, error: unknown) => void` | On failed heartbeat response from a cluster.                                  |
-|CLIENT_CONNECTED|`(client: BridgeClientConnection) => void`| On new instance connection to the bridge.                                     |
-|CLIENT_DISCONNECTED|`(client: BridgeClientConnection, reason: string) => void`|When an instance disconnects.|
-|ERROR|`(error: string) => void`|Internal errors during operations (e.g. reclustering without available target).|
-|CLIENT_STOP|`(instance: BridgeClientConnection) => void`|Before an instance is stopped.|
+| Name                     | Signature                                                                                                              | Occurance                                                                     |
+|--------------------------|------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| CLUSTER_READY            | `(cluster: BridgeClusterConnection, guilds: number, members: number) => void`                                          | When a cluster reports ready, with the number of guilds and members it is in. |
+| CLUSTER_STOPPED          | `(cluster: BridgeClusterConnection) => void`                                                                           | When a cluster stops.                                                         |
+| CLUSTER_SPAWNED          | `(cluster: BridgeClusterConnection, connection: BridgeHostConnection) => void`                                         | When a cluster is spawned.                                                    |
+| CLUSTER_RECLUSTER        | `(cluster: BridgeClusterConnection, newConnection: BridgeHostConnection, oldConnection: BridgeHostConnection) => void` | When a cluster is moved to a new instance.                                    |
+| CLUSTER_HEARTBEAT_FAILED | `(cluster: BridgeClusterConnection, error: unknown) => void`                                                           | On failed heartbeat response from a cluster.                                  |
+| HOST_CONNECTED           | `(client: BridgeHostConnection) => void`                                                                               | On new instance connection to the bridge.                                     |
+| HOST_DISCONNECTED      | `(client: BridgeHostConnection, reason: string) => void`                                                               |When an instance disconnects.|
+| ERROR                    | `(error: string) => void`                                                                                              |Internal errors during operations (e.g. reclustering without available target).|
+| HOST_STOP              | `(instance: BridgeHostConnection) => void`                                                                             |Before an instance is stopped.|

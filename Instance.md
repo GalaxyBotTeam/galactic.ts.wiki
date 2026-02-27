@@ -53,5 +53,3 @@ To create and start an Instance, go to the [Standalone Instance](Standalone%20In
 |SELF_CHECK_SUCCESS        |`() => void`                                          | When a self-check operation completes successfully.                                          |  
 |SELF_CHECK_ERROR          |`(error: string) => void`                             | When a self-check operation encounters an error.                                             |
 |SELF_CHECK_RECEIVED       |`(data: { clusterList: number[] }) => void`            | When a self-check response is received, providing the list of active clusters. 
-
-   
